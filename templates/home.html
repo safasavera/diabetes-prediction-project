@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+{% block title %}Home | DiabetesCare{% endblock %}
+
+{% block content %}
+
+<!-- ================= PREMIUM HERO SLIDER ================= -->
+<div id="dcHeroSlider"
+     class="carousel slide carousel-fade dc-hero-slider"
+     data-bs-ride="carousel"
+     data-bs-interval="2200"
+     data-bs-pause="false"
+     data-bs-touch="true">
+
+  <!-- Indicators -->
+  <div class="carousel-indicators dc-indicators">
+    <button type="button" data-bs-target="#dcHeroSlider" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#dcHeroSlider" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#dcHeroSlider" data-bs-slide-to="2"></button>
+  </div>
+
+  <div class="carousel-inner">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <img src="{{ url_for('static', filename='slide1.jpg') }}"
+           class="d-block w-100 dc-carousel-img"
+           alt="Diabetes Awareness">
+
+      <div class="dc-slide-overlay">
+        <div class="container">
+          <div class="dc-caption glass">
+            <div class="dc-chip-row">
+              <span class="dc-chip"><i class="bi bi-shield-check"></i> Secure</span>
+              <span class="dc-chip"><i class="bi bi-cpu"></i> ML</span>
+              <span class="dc-chip"><i class="bi bi-chat-left-text"></i> NLP</span>
+            </div>
+
+            <h2 class="dc-cap-title">Smarter diabetes screening support</h2>
+            <p class="dc-cap-sub mb-0">
+              Clinical parameters and doctor notes analysis to generate a prediction label and risk level.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='slide2.jpg') }}"
+           class="d-block w-100 dc-carousel-img"
+           alt="Blood Sugar Monitoring">
+
+      <div class="dc-slide-overlay">
+        <div class="container">
+          <div class="dc-caption glass">
+            <div class="dc-chip-row">
+              <span class="dc-chip"><i class="bi bi-clipboard2-pulse"></i> Clinical Form</span>
+              <span class="dc-chip"><i class="bi bi-upload"></i> Notes Upload</span>
+            </div>
+
+            <h2 class="dc-cap-title">Quick input, fast results</h2>
+            <p class="dc-cap-sub mb-0">
+              Enter values or upload notes to get prediction and risk level instantly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='slide3.jpg') }}"
+           class="d-block w-100 dc-carousel-img"
+           alt="Healthy Lifestyle">
+
+      <div class="dc-slide-overlay">
+        <div class="container">
+          <div class="dc-caption glass">
+            <div class="dc-chip-row">
+              <span class="dc-chip"><i class="bi bi-clock-history"></i> History</span>
+              <span class="dc-chip"><i class="bi bi-lock"></i> Protected</span>
+            </div>
+
+            <h2 class="dc-cap-title">Track and review outcomes</h2>
+            <p class="dc-cap-sub mb-0">
+              Predictions are saved for review so outcomes can be monitored over time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- NOTE: NO LEFT/RIGHT ARROWS (removed on purpose) -->
+</div>
+<!-- ================= END SLIDER ================= -->
+
+
+<!-- AWARENESS SECTION -->
+<section class="container my-5">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Diabetes Awareness</h2>
+  </div>
+
+  <div class="row g-4">
+    <!-- Symptoms -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 dc-info-card dc-zoom-card dc-fadeup">
+        <img src="{{ url_for('static', filename='symptoms.png') }}"
+             class="w-100 dc-info-img dc-zoom-img"
+             alt="Diabetes Symptoms">
+        <div class="card-body">
+          <h5 class="card-title fw-semibold">Symptoms</h5>
+          <ul class="mb-0">
+            <li>Frequent urination</li>
+            <li>Excessive thirst</li>
+            <li>Fatigue</li>
+            <li>Blurred vision</li>
+            <li>Slow wound healing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prevention -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 dc-info-card dc-zoom-card dc-fadeup">
+        <img src="{{ url_for('static', filename='prevention.png') }}"
+             class="w-100 dc-info-img dc-zoom-img"
+             alt="Diabetes Prevention">
+        <div class="card-body">
+          <h5 class="card-title fw-semibold">Prevention</h5>
+          <ul class="mb-0">
+            <li>Healthy diet & portion control</li>
+            <li>Regular physical activity</li>
+            <li>Maintain healthy weight</li>
+            <li>Reduce sugar intake</li>
+            <li>Regular medical checkups</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Importance -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 dc-info-card dc-zoom-card dc-fadeup">
+        <img src="{{ url_for('static', filename='importance.png') }}"
+             class="w-100 dc-info-img dc-zoom-img"
+             alt="Importance of Early Detection">
+        <div class="card-body">
+          <h5 class="card-title fw-semibold">Importance</h5>
+          <p class="mb-0">
+            Early detection helps reduce complications affecting heart health, kidneys, and vision.
+            Regular screening and timely action can significantly improve long-term outcomes.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= QUICK SERVICES / PORTAL GRID ================= -->
+<section class="dc-portal-wrap">
+  <div class="container py-5">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold text-white mb-2">Quick Access</h2>
+      <!-- ✅ Removed subtitle completely (as you asked) -->
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-6 col-md-3">
+        <a href="{{ url_for('predict') if session.get('user_id') else url_for('home') }}"
+           class="dc-portal-card">
+          <div class="dc-portal-ico"><i class="bi bi-clipboard2-pulse"></i></div>
+          <div class="dc-portal-title">Predictor</div>
+        </a>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <a href="{{ url_for('history') if session.get('user_id') else url_for('home') }}"
+           class="dc-portal-card">
+          <div class="dc-portal-ico"><i class="bi bi-clock-history"></i></div>
+          <div class="dc-portal-title">History</div>
+        </a>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <a href="{{ url_for('feedback') if session.get('user_id') else url_for('home') }}"
+           class="dc-portal-card">
+          <div class="dc-portal-ico"><i class="bi bi-chat-dots"></i></div>
+          <div class="dc-portal-title">Feedback</div>
+        </a>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <a href="{{ url_for('about') }}" class="dc-portal-card">
+          <div class="dc-portal-ico"><i class="bi bi-info-circle"></i></div>
+          <div class="dc-portal-title">About</div>
+        </a>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <a href="{{ url_for('contact') }}" class="dc-portal-card">
+          <div class="dc-portal-ico"><i class="bi bi-envelope-paper"></i></div>
+          <div class="dc-portal-title">Contact</div>
+        </a>
+      </div>
+
+      <!-- ✅ Secure Access -> Modal -->
+      <div class="col-6 col-md-3">
+        <a href="#" class="dc-portal-card"
+           data-bs-toggle="modal" data-bs-target="#dcSecureModal">
+          <div class="dc-portal-ico"><i class="bi bi-shield-check"></i></div>
+          <div class="dc-portal-title">Secure Access</div>
+        </a>
+      </div>
+
+      <!-- ✅ ML Model -> Modal -->
+      <div class="col-6 col-md-3">
+        <a href="#" class="dc-portal-card"
+           data-bs-toggle="modal" data-bs-target="#dcMlModal">
+          <div class="dc-portal-ico"><i class="bi bi-cpu"></i></div>
+          <div class="dc-portal-title">ML Model</div>
+        </a>
+      </div>
+
+      <!-- ✅ NLP Notes -> Modal -->
+      <div class="col-6 col-md-3">
+        <a href="#" class="dc-portal-card"
+           data-bs-toggle="modal" data-bs-target="#dcNlpModal">
+          <div class="dc-portal-ico"><i class="bi bi-chat-left-text"></i></div>
+          <div class="dc-portal-title">NLP Notes</div>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- ================= END QUICK SERVICES / PORTAL GRID ================= -->
+
+
+<!-- ✅ MODALS (ADDED) -->
+<div class="modal fade" id="dcSecureModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content dc-info-modal">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-shield-check me-2"></i>Secure Access</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-2">
+          DiabetesCare uses authenticated access to protect user data and ensure predictions and history remain private.
+        </p>
+        <ul class="mb-0">
+          <li>Login required for prediction, history & downloads</li>
+          <li>User-specific records only</li>
+          <li>Protected routes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="dcMlModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content dc-info-modal">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-cpu me-2"></i>ML Model</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-2">
+          The system applies a Machine Learning model to clinical parameters (PIMA features) to classify risk.
+        </p>
+        <ul class="mb-0">
+          <li>Clinical form input</li>
+          <li>Risk level: Low / Moderate / High</li>
+          <li>Prediction stored in history</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="dcNlpModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content dc-info-modal">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-chat-left-text me-2"></i>NLP Notes</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-2">
+          NLP (Natural Language Processing) analyzes doctor notes or uploaded text to assist prediction.
+        </p>
+        <ul class="mb-0">
+          <li>Manual notes input</li>
+          <li>Upload .txt / .csv notes</li>
+          <li>Result saved with type “Notes”</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ✅ END MODALS -->
+
+{% endblock %}

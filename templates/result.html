@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Result | DiabetesCare{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4 p-md-5 text-center">
+
+          <div class="display-6 fw-bold mb-2">
+            <i class="bi bi-clipboard2-pulse"></i> Prediction Result
+          </div>
+
+          <p class="text-muted mb-4">
+            Hello <span class="fw-semibold">{{ username }}</span>, your diabetes prediction is:
+          </p>
+
+          {% if prediction %}
+            {% if prediction|lower == "error" %}
+              <div class="badge text-bg-danger fs-5 px-4 py-3 rounded-pill mb-3">
+                ERROR
+              </div>
+            {% elif prediction|lower == "diabetic" %}
+              <div class="badge text-bg-danger fs-5 px-4 py-3 rounded-pill mb-3">
+                {{ prediction|upper }}
+              </div>
+            {% else %}
+              <div class="badge text-bg-success fs-5 px-4 py-3 rounded-pill mb-3">
+                {{ prediction|upper }}
+              </div>
+            {% endif %}
+          {% else %}
+            <div class="badge text-bg-secondary fs-6 px-4 py-3 rounded-pill mb-3">
+              NO RESULT
+            </div>
+          {% endif %}
+
+          {% if prediction and prediction|lower != "error" %}
+          <div class="fs-5 mb-4">
+            Risk Level: <span class="fw-semibold">{{ level }}</span>
+          </div>
+          {% endif %}
+
+          <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg">
+              Predict Again <i class="bi bi-arrow-repeat"></i>
+            </a>
+            <a href="{{ url_for('history') }}" class="btn btn-outline-secondary btn-lg">
+              View History <i class="bi bi-clock-history"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

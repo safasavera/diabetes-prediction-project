@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Prediction | DiabetesCare{% endblock %}
+
+{% block content %}
+<div class="dc-sky-bg">
+  <div class="container py-5">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+      <div>
+        <h1 class="fw-bold mb-1">Diabetes Prediction</h1>
+      </div>
+      <div class="text-muted">
+        Logged in as: <span class="fw-semibold">{{ username }}</span>
+      </div>
+    </div>
+
+    <!-- NAV TABS -->
+    <ul class="nav nav-pills gap-2 mb-4" role="tablist">
+      <li class="nav-item">
+        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#clinical">
+          <i class="bi bi-clipboard2-pulse"></i> Clinical Data
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#manual">
+          <i class="bi bi-journal-text"></i> Manual Notes
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#upload">
+          <i class="bi bi-upload"></i> Upload Notes
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+
+      <!-- ================= CLINICAL ================= -->
+      <div class="tab-pane fade show active" id="clinical">
+        <div class="row justify-content-center">
+          <div class="col-lg-10 col-xl-9">
+            <div class="card border-0 shadow-sm rounded-4">
+              <div class="card-body p-4 p-md-5">
+
+                <h4 class="fw-bold mb-3">Clinical Parameters</h4>
+
+                <form method="POST">
+                  <input type="hidden" name="form_type" value="clinical">
+
+                  <div class="row g-3">
+                    {% for feat in pima_features %}
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">{{ feat }}</label>
+                      <input type="number" step="any" name="{{ feat }}" class="form-control" required>
+                    </div>
+                    {% endfor %}
+                  </div>
+
+                  <div class="mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                      Predict <i class="bi bi-arrow-right"></i>
+                    </button>
+                  </div>
+                </form>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MANUAL ================= -->
+      <div class="tab-pane fade" id="manual">
+        <div class="row justify-content-center">
+          <div class="col-lg-10 col-xl-9">
+            <div class="card border-0 shadow-sm rounded-4">
+              <div class="card-body p-4 p-md-5">
+
+                <h4 class="fw-bold mb-3">Doctor Notes (Manual Entry)</h4>
+
+                <form method="POST">
+                  <input type="hidden" name="form_type" value="manual">
+
+                  <textarea name="manual_input" class="form-control mb-3" rows="5"
+                    placeholder="Enter doctor notes..." required></textarea>
+
+                  <button type="submit" class="btn btn-warning btn-lg">
+                    Predict <i class="bi bi-arrow-right"></i>
+                  </button>
+                </form>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= UPLOAD ================= -->
+      <div class="tab-pane fade" id="upload">
+        <div class="row justify-content-center">
+          <div class="col-lg-10 col-xl-9">
+            <div class="card border-0 shadow-sm rounded-4">
+              <div class="card-body p-4 p-md-5">
+
+                <h4 class="fw-bold mb-3">Upload Doctor Notes</h4>
+
+                <form method="POST" enctype="multipart/form-data">
+                  <input type="hidden" name="form_type" value="upload">
+
+                  <input type="file" name="file_upload" class="form-control mb-3" required>
+                  <div class="form-text mb-3">Supported formats: CSV, TXT</div>
+
+                  <button type="submit" class="btn btn-success btn-lg">
+                    Predict <i class="bi bi-arrow-right"></i>
+                  </button>
+                </form>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}

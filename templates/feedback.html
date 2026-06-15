@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Feedback | DiabetesCare{% endblock %}
+
+{% block content %}
+<div class="dc-sky-bg">
+  <div class="container py-5">
+
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body p-4 p-md-5">
+
+            <div class="text-center mb-4">
+              <div class="display-6 fw-bold">
+                <i class="bi bi-chat-dots-fill"></i> Feedback
+              </div>
+            </div>
+
+            <form method="POST">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Your Feedback</label>
+                <textarea
+                  name="feedback"
+                  class="form-control form-control-lg"
+                  rows="5"
+                  placeholder="Write your feedback here..."
+                  required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg w-100">
+                Submit Feedback <i class="bi bi-send"></i>
+              </button>
+            </form>
+
+            <!-- Success/Errors are shown via flash messages in base.html -->
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

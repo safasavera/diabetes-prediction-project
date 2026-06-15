@@ -1,0 +1,1735 @@
+/* ===== Base ===== */
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background-color: #f6f7fb;
+  margin: 0;
+  padding: 0;
+  color: #101828;
+}
+
+/* ===== Navbar ===== */
+.dc-navbar{
+  background: #0b1220;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.dc-navbar .navbar-brand,
+.dc-navbar .nav-link{
+  color: rgba(255,255,255,0.92) !important;
+}
+
+.dc-navbar .nav-link{
+  font-weight: 600;
+}
+
+.dc-navbar .nav-link.active{
+  color: #ffffff !important;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Brand icon (diabetes droplet) */
+.dc-brand-icon{
+  color: #4aa3ff; /* professional medical blue */
+}
+
+/* Buttons */
+.dc-btn-signup{
+  background: #1f8a4c;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+}
+.dc-btn-signup:hover{
+  background: #187040;
+  color: #fff;
+}
+
+.dc-btn-logout{
+  background: #f3b300;
+  border: none;
+  color: #111;
+}
+.dc-btn-logout:hover{
+  background: #d89f00;
+  color: #111;
+}
+
+/* ===== Hero ===== */
+.dc-hero{
+  background: linear-gradient(135deg, #0b1220 0%, #132a5a 40%, #0d6efd 100%);
+  padding-top: 26px;
+  padding-bottom: 26px;
+}
+
+.dc-hero-sub{
+  color: rgba(255,255,255,0.82);
+  max-width: 62ch;
+}
+
+/* ===== Right Panel ===== */
+.dc-panel{
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(16,24,40,0.14); /* cleaner premium shadow */
+}
+
+.dc-panel-icon{
+  color: #0d6efd;
+}
+
+.dc-panel .form-control{
+  border-radius: 12px;
+}
+
+/* ===== Tiles (after login) ===== */
+/* BLUE professional tiles */
+.dc-tile{
+  display: block;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid rgba(16,24,40,0.10);
+  border-left: 6px solid #0d6efd;   /* BLUE accent */
+  border-radius: 16px;
+  padding: 14px 14px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  color: inherit;
+}
+
+.dc-tile:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(16,24,40,0.12);
+}
+
+.dc-tile-title{
+  font-weight: 800;
+  color: #0b1220;
+}
+
+.dc-tile-sub{
+  color: #475467;
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+/* ===== Awareness cards ===== */
+.dc-info-card{
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(16,24,40,0.10);
+}
+
+.dc-info-img{
+  height: 190px;
+  object-fit: cover;
+}
+
+/* ===== Footer ===== */
+.dc-footer{
+  background: #0b1220;
+  color: rgba(255,255,255,0.92);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.dc-footer-muted{
+  color: rgba(255,255,255,0.60);
+}
+
+/* ===== Small screens tweaks ===== */
+@media (max-width: 992px){
+  .dc-hero{
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .dc-hero-sub{
+    max-width: 100%;
+  }
+  .dc-info-img{
+    height: 170px;
+  }
+}
+/* =========================================================
+   ADDITIONS ONLY (paste at the END of your existing CSS)
+   ========================================================= */
+
+/* ===== About Page Professional Cards (NEW) ===== */
+.dc-about-card{
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+  border: 1px solid rgba(16,24,40,0.08);
+  border-left: 6px solid #0d6efd;
+  border-radius: 18px;
+  padding: 22px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dc-about-card:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(16,24,40,0.12);
+}
+
+.dc-about-title{
+  font-weight: 800;
+  color: #0b1220;
+  margin-bottom: 12px;
+}
+
+.dc-about-text{
+  color: #475467;
+  font-size: 0.95rem;
+}
+
+.dc-about-list{
+  margin-top: 10px;
+  padding-left: 18px;
+  color: #344054;
+}
+
+/* ===== Remove the Home awareness subtitle only (no text replacement) =====
+   This targets the paragraph under "Diabetes Awareness" ONLY on Home.
+   Your Home section has class="container my-5" and a text-center block.
+*/
+.dc-hero + .container.my-5 .text-center p.text-muted{
+  display: none !important;
+}
+
+/* ===== Footer: more premium look (still same color) ===== */
+.dc-footer{
+  background: linear-gradient(180deg, #0b1220 0%, #070c16 100%);
+}
+
+/* Optional: nicer link look everywhere */
+a{
+  text-decoration: none;
+}
+a:hover{
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* =========================================================
+   ABOUT PAGE - PROFESSIONAL TEMPLATE (ADD ONLY at END)
+   ========================================================= */
+
+.dc-pagehead{
+  background: radial-gradient(900px 320px at 20% 10%, rgba(13,110,253,0.14) 0%, rgba(13,110,253,0.00) 60%),
+              radial-gradient(800px 300px at 80% 20%, rgba(31,138,76,0.10) 0%, rgba(31,138,76,0.00) 60%),
+              linear-gradient(180deg, #ffffff 0%, #f6f7fb 100%);
+  border-bottom: 1px solid rgba(16,24,40,0.06);
+}
+
+.dc-pagehead-title{
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #0b1220;
+}
+
+.dc-pagehead-sub{
+  color: #475467;
+  font-size: 1.05rem;
+  max-width: 68ch;
+}
+
+/* KPI boxes */
+.dc-kpi-wrap{
+  background: #ffffff;
+  border: 1px solid rgba(16,24,40,0.08);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 14px 30px rgba(16,24,40,0.10);
+}
+
+.dc-kpi{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+.dc-kpi + .dc-kpi{
+  border-top: 1px solid rgba(16,24,40,0.06);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.dc-kpi-icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(13,110,253,0.10);
+  color: #0d6efd;
+  font-size: 1.2rem;
+}
+
+.dc-kpi-title{
+  font-weight: 800;
+  color: #0b1220;
+}
+.dc-kpi-sub{
+  color: #475467;
+  font-size: 0.92rem;
+}
+
+/* Stepper */
+.dc-steps{
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.dc-step{
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(16,24,40,0.02);
+  border: 1px solid rgba(16,24,40,0.06);
+}
+
+.dc-step-badge{
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(13,110,253,0.12);
+  color: #0d6efd;
+  font-weight: 900;
+}
+
+.dc-step-title{
+  font-weight: 800;
+  color: #0b1220;
+}
+.dc-step-sub{
+  color: #475467;
+  font-size: 0.92rem;
+  margin-top: 2px;
+}
+
+/* Module cards */
+.dc-module-card{
+  background: #ffffff;
+  border: 1px solid rgba(16,24,40,0.08);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 22px rgba(16,24,40,0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dc-module-card:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(16,24,40,0.12);
+}
+
+.dc-module-icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(13,110,253,0.10);
+  color: #0d6efd;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.dc-module-title{
+  font-weight: 900;
+  color: #0b1220;
+  margin-bottom: 6px;
+}
+
+.dc-module-text{
+  color: #475467;
+  font-size: 0.95rem;
+}
+/* ===== Auth pages (Register/Login look) ===== */
+.dc-soft-bg{
+  background: radial-gradient(circle at 20% 10%, rgba(13,110,253,0.18), transparent 45%),
+              radial-gradient(circle at 80% 15%, rgba(74,163,255,0.18), transparent 45%),
+              radial-gradient(circle at 55% 85%, rgba(31,138,76,0.10), transparent 55%),
+              #f6f7fb;
+}
+
+.dc-auth-card{
+  border-radius: 22px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 18px 45px rgba(16,24,40,0.14);
+}
+
+.dc-auth-icon{
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13,110,253,0.10);
+  color: #0d6efd;
+  font-size: 26px;
+}
+
+.dc-input{
+  border-radius: 12px;
+  border: 1px solid rgba(16,24,40,0.18);
+  background: #ffffff;             /* ✅ boxes clearly visible */
+  padding: 12px 12px;
+}
+
+.dc-input:focus{
+  border-color: rgba(13,110,253,0.55);
+  box-shadow: 0 0 0 0.18rem rgba(13,110,253,0.15);
+}
+
+.dc-auth-btn{
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+/* ===== Auth Input Uniform Styling (Login + Signup Same) ===== */
+
+.dc-input,
+.dc-panel .form-control {
+  background: #e9eef6 !important;   /* same sky shade as login */
+  border: 1px solid #d0d7e2 !important;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.dc-input:focus,
+.dc-panel .form-control:focus {
+  background: #e3eaf5 !important;
+  border-color: #0d6efd !important;
+  box-shadow: 0 0 0 0.15rem rgba(13,110,253,0.15);
+}
+/* ===== Auth Pages Background (Login + Signup same) ===== */
+.dc-auth-bg{
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    135deg,
+    #eef4ff 0%,
+    #dbeafe 40%,
+    #e0f2fe 100%
+  );
+}
+
+/* Auth card refinement */
+.dc-panel{
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 20px 45px rgba(16,24,40,0.12);
+}
+
+/* Make inputs same sky fill everywhere */
+.dc-panel .form-control{
+  background-color: #e9f1ff;
+  border: 1px solid #d0dcff;
+}
+
+.dc-panel .form-control:focus{
+  background-color: #e9f1ff;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.15rem rgba(13,110,253,0.15);
+}
+/* Sky shade background (About page only) */
+.dc-sky-bg{
+  background: linear-gradient(
+    135deg,
+    #eef5ff 0%,
+    #f4f8ff 40%,
+    #ffffff 100%
+  );
+  min-height: 100vh;
+}
+/* Sky background for pages */
+.dc-sky-bg{
+  background: linear-gradient(
+    135deg,
+    #eef5ff 0%,
+    #f5f9ff 40%,
+    #ffffff 100%
+  );
+  min-height: 100vh;
+}
+
+
+/* Predict page input styling (same as login/signup) */
+.dc-sky-bg input,
+.dc-sky-bg select,
+.dc-sky-bg textarea{
+  background-color: #eaf2ff !important;
+  border: 1px solid #d0dcf5 !important;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.dc-sky-bg input:focus,
+.dc-sky-bg textarea:focus{
+  background-color: #ffffff !important;
+  border-color: #0d6efd !important;
+  box-shadow: 0 0 0 3px rgba(13,110,253,0.15);
+}
+/* Remove underline from brand logo */
+.navbar-brand,
+.navbar-brand:hover,
+.navbar-brand:focus {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+/* ===== HERO CAROUSEL ===== */
+
+.dc-carousel-img{
+  height: 420px;
+  object-fit: cover;
+}
+
+.carousel{
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 768px){
+  .dc-carousel-img{
+    height: 260px;
+  }
+}
+/* ===== HERO SLIDER ===== */
+
+.dc-carousel-img{
+  height: 420px;
+  object-fit: cover;
+}
+
+.carousel{
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 768px){
+  .dc-carousel-img{
+    height: 250px;
+  }
+}
+/* ===== PREMIUM HERO SLIDER ===== */
+
+.dc-carousel-img{
+  height: 520px;
+  object-fit: contain;   /* full image visible */
+  background-color: #000; /* black bg if extra space */
+}
+
+/* Smooth slide animation */
+.carousel-item{
+  transition: transform 0.6s ease-in-out;
+}
+
+/* Make hero thora neeche */
+.dc-hero{
+  margin-top: 30px;
+}
+
+/* Controls cleaner look */
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+  background-color: rgba(0,0,0,0.4);
+  border-radius: 50%;
+  padding: 20px;
+}
+
+@media (max-width: 768px){
+  ..dc-carousel-img{
+  height: 520px;       /* slider ki height */
+  object-fit: contain; /* full image show karega */
+  background-color: #000; /* empty space black karega */
+}
+}
+/* ===== Premium Hero Slider ===== */
+.dc-hero-slider{
+  margin-top: 0;
+}
+
+/* Slider height (adjust if needed) */
+.dc-carousel-img{
+  height: 420px;
+  object-fit: cover;       /* premium banner look */
+  object-position: center;
+  filter: saturate(1.05) contrast(1.02);
+}
+
+/* If you want FULL image (no crop), then use contain:
+   object-fit: contain; background: #0b1220;  */
+
+.dc-slide-overlay{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 28px;
+  background: radial-gradient(80% 60% at 20% 20%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 55%),
+              linear-gradient(90deg, rgba(11,18,32,0.68) 0%, rgba(11,18,32,0.20) 55%, rgba(11,18,32,0.00) 100%);
+}
+
+/* Glass caption */
+.dc-caption{
+  max-width: 620px;
+  border-radius: 18px;
+  padding: 18px 18px;
+  color: #fff;
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+/* Glass effect */
+.glass{
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.30);
+}
+
+/* Chips */
+.dc-chip-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dc-chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.dc-cap-title{
+  font-weight: 900;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.3px;
+}
+
+.dc-cap-sub{
+  color: rgba(255,255,255,0.86);
+  max-width: 60ch;
+}
+
+/* Smooth animated entrance when slide becomes active */
+.carousel-item.active .dc-caption{
+  animation: dcCaptionIn 0.65s ease forwards;
+}
+
+@keyframes dcCaptionIn{
+  from{ opacity: 0; transform: translateY(14px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+/* Auto zoom (premium feel) */
+.carousel-item.active .dc-carousel-img{
+  animation: dcZoom 2.2s ease-in-out forwards;
+}
+
+@keyframes dcZoom{
+  from{ transform: scale(1); }
+  to{ transform: scale(1.06); }
+}
+
+/* Indicators smaller + clean */
+.dc-indicators [data-bs-target]{
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+.dc-indicators .active{
+  opacity: 1;
+}
+
+/* Controls premium */
+.dc-ctrl{
+  width: 10%;
+  opacity: 0.9;
+}
+.dc-ctrl .carousel-control-prev-icon,
+.dc-ctrl .carousel-control-next-icon{
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.55));
+}
+
+/* Mobile */
+@media (max-width: 992px){
+  .dc-carousel-img{ height: 300px; }
+  .dc-slide-overlay{ padding-bottom: 16px; }
+  .dc-caption{ max-width: 100%; }
+}
+/* ===== Slider ===== */
+.dc-hero-slider .dc-carousel-img{
+  height: 420px;              /* adjust if you want bigger */
+  width: 100%;
+  object-fit: contain;        /* FULL image visible */
+  background: #0b1220;        /* empty space fill (navy) */
+  object-position: center;
+}
+/* Smooth fade timing */
+.carousel-fade .carousel-item{
+  transition: opacity 0.6s ease-in-out;
+}
+
+/* Premium zoom effect */
+.dc-hero-slider .carousel-item .dc-carousel-img{
+  transform: scale(1.03);
+  transition: transform 1.2s ease;
+}
+
+.dc-hero-slider .carousel-item.active .dc-carousel-img{
+  transform: scale(1.00);
+}
+
+/* OPTIONAL: arrows hide via CSS (if you didn't delete them) */
+.dc-hero-slider .carousel-control-prev,
+.dc-hero-slider .carousel-control-next{
+  display: none !important;
+}
+/* =========================================================
+   FINAL SLIDER FIX (PASTE AT VERY END) - DO NOT EDIT ABOVE
+   ========================================================= */
+
+/* Full image visible (no crop) */
+.dc-hero-slider .dc-carousel-img{
+  height: 420px;
+  width: 100%;
+  object-fit: contain;      /* FULL image show */
+  object-position: center;
+  background: #0b1220;      /* navy fill for empty space */
+  display: block;
+}
+
+/* Faster + smoother (like official sites) */
+.dc-hero-slider.carousel-fade .carousel-item{
+  transition: opacity 0.45s ease-in-out;
+}
+
+/* Hide arrows (if any exist) */
+.dc-hero-slider .carousel-control-prev,
+.dc-hero-slider .carousel-control-next{
+  display: none !important;
+}
+
+/* ===== DOOR OPENING EFFECT (3D) ===== */
+.dc-hero-slider .carousel-inner{
+  perspective: 1200px;
+  background: #0b1220;
+}
+
+/* Keep items stacked properly */
+.dc-hero-slider .carousel-item{
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* Door panels (left & right) */
+.dc-hero-slider .carousel-item::before,
+.dc-hero-slider .carousel-item::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  z-index: 2;
+  background: rgba(11,18,32,0.25);
+  backdrop-filter: blur(2px);
+  transition: transform 0.55s ease, opacity 0.55s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dc-hero-slider .carousel-item::before{
+  left: 0;
+  transform-origin: left center;
+  transform: rotateY(0deg);
+}
+
+.dc-hero-slider .carousel-item::after{
+  right: 0;
+  transform-origin: right center;
+  transform: rotateY(0deg);
+}
+
+/* When slide becomes active: doors open quickly */
+.dc-hero-slider .carousel-item.active::before{
+  opacity: 1;
+  transform: rotateY(-70deg);
+}
+
+.dc-hero-slider .carousel-item.active::after{
+  opacity: 1;
+  transform: rotateY(70deg);
+}
+
+/* Keep overlay caption above doors */
+.dc-hero-slider .dc-slide-overlay{
+  z-index: 3;
+}
+
+/* Mobile height */
+@media (max-width: 992px){
+  .dc-hero-slider .dc-carousel-img{
+    height: 300px;
+  }
+}
+/* ===============================
+   POPUP LOGIN (MODAL CARD)
+   Paste at END of style.css
+   =============================== */
+
+/* Soft blur background */
+.dc-login-modal .modal-backdrop{
+  background: rgba(11,18,32,0.65);
+}
+
+/* Modal content card (premium) */
+.dc-login-modal .modal-content{
+  border: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 24px 70px rgba(16,24,40,0.28);
+}
+
+/* Header (clean) */
+.dc-login-modal .modal-header{
+  border: 0;
+  padding: 18px 18px 0 18px;
+}
+
+/* Close button better */
+.dc-login-modal .btn-close{
+  opacity: 0.65;
+}
+.dc-login-modal .btn-close:hover{
+  opacity: 1;
+}
+
+/* Body spacing */
+.dc-login-modal .modal-body{
+  padding: 18px 22px 22px 22px;
+}
+
+/* Title + subtitle */
+.dc-modal-title{
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #0b1220;
+  margin: 0;
+}
+.dc-modal-sub{
+  color: #475467;
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
+/* Inputs (same sky shade as your login/signup) */
+.dc-login-modal .form-control{
+  background: #e9f1ff !important;
+  border: 1px solid #d0dcff !important;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.dc-login-modal .form-control:focus{
+  background: #e9f1ff !important;
+  border-color: #0d6efd !important;
+  box-shadow: 0 0 0 0.15rem rgba(13,110,253,0.15);
+}
+
+/* Primary button premium */
+.dc-login-modal .btn-primary{
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 800;
+}
+
+/* Smooth popup animation */
+.dc-login-modal.fade .modal-dialog{
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+.dc-login-modal.show .modal-dialog{
+  transform: translateY(0) scale(1);
+}
+
+/* Optional: keep modal width nice */
+.dc-login-modal .modal-dialog{
+  max-width: 520px;
+}
+/* ===== Professional Footer ===== */
+.dc-footer{
+  background: linear-gradient(180deg, #0b1220 0%, #070c16 100%);
+  color: rgba(255,255,255,0.92);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.dc-footer-title{
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: rgba(255,255,255,0.95);
+}
+
+.dc-footer-links li{ margin-bottom: 8px; }
+
+.dc-footer-links a{
+  color: rgba(255,255,255,0.70);
+  text-decoration: none;
+}
+.dc-footer-links a:hover{
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dc-footer-contact{
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: rgba(255,255,255,0.70);
+  margin-bottom: 10px;
+}
+.dc-footer-contact i{
+  color: rgba(255,255,255,0.85);
+  margin-top: 2px;
+}
+
+.dc-footer-social{
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.10);
+  text-decoration: none;
+}
+.dc-footer-social:hover{
+  color: #fff;
+  background: rgba(13,110,253,0.18);
+  border-color: rgba(13,110,253,0.28);
+}
+
+.dc-footer-note{
+  color: rgba(255,255,255,0.55);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.dc-footer-bottom{
+  border-top: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.12);
+}
+/* =========================
+   Back To Top Button
+========================= */
+.dc-back-top{
+  position: fixed;
+  right: 25px;
+  bottom: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #0d6efd, #0b3d91);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all .3s ease;
+  z-index: 9999;
+}
+
+.dc-back-top:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.35);
+}
+
+.dc-back-top.show{
+  opacity: 1;
+  visibility: visible;
+}
+/* Professional Back To Top */
+.dc-back-top{
+  position: fixed;
+  right: 22px;
+  bottom: 28px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #0d6efd, #0b3d91);
+  color: #fff;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: all .3s ease;
+  z-index: 9999;
+}
+
+.dc-back-top:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.35);
+}
+
+.dc-back-top.show{
+  opacity: 1;
+  visibility: visible;
+}
+/* ================= AWARENESS CARDS: PRO + ZOOM + ANIMATION ================= */
+
+/* Card wrapper */
+.dc-zoom-card{
+  overflow: hidden;
+  border-radius: 18px;
+  transform: translateZ(0);
+  transition: transform .25s ease, box-shadow .25s ease;
+  position: relative;
+  background: #fff;
+}
+
+/* Smooth hover lift */
+.dc-zoom-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.12);
+}
+
+/* ✅ IMAGE: full show (NO CROP) */
+.dc-zoom-img{
+  width: 100%;
+  height: 230px;           /* yahan 220/240 apni marzi se */
+  object-fit: contain;     /* ✅ IMPORTANT: cover ki jagah contain */
+  background: #f8f9fa;     /* empty area ka clean background */
+  padding: 10px;           /* thoda space so image clean lage */
+  transition: transform .55s ease;
+  transform-origin: center;
+}
+
+/* Image zoom on hover (still no crop because contain) */
+.dc-zoom-card:hover .dc-zoom-img{
+  transform: scale(1.06);
+}
+
+/* Subtle shine overlay */
+.dc-zoom-card::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(1200px 300px at 20% 0%, rgba(255,255,255,.22), transparent 55%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.dc-zoom-card:hover::after{
+  opacity: 1;
+}
+
+/* Smooth fade-up animation on page load */
+.dc-fadeup{
+  animation: dcFadeUp .6s ease both;
+}
+.dc-fadeup:nth-child(1){ animation-delay: .05s; }
+.dc-fadeup:nth-child(2){ animation-delay: .12s; }
+.dc-fadeup:nth-child(3){ animation-delay: .18s; }
+
+@keyframes dcFadeUp{
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .dc-fadeup{ animation: none; }
+  .dc-zoom-card, .dc-zoom-img{ transition: none; }
+}
+/* ===== HERO SLIDER (HEIGHT FIXED so dots show) ===== */
+.dc-hero-slider,
+.dc-hero-slider .carousel-inner,
+.dc-hero-slider .carousel-item,
+.dc-hero-slider .dc-carousel-img{
+  height: 90vh;          /* 100vh se thori kam — indicators visible */
+}
+
+.dc-hero-slider .dc-carousel-img{
+  width: 100%;
+  object-fit: cover;     /* image crop hogi but professional lagegi */
+  object-position: center;
+}
+
+@media (max-width: 768px){
+  .dc-hero-slider,
+  .dc-hero-slider .carousel-inner,
+  .dc-hero-slider .carousel-item,
+  .dc-hero-slider .dc-carousel-img{
+    height: 75vh;        /* mobile same */
+  }
+}
+/* ================= QUICK ACCESS GRID (COMSATS STYLE) ================= */
+.dc-portal-wrap{
+  background: linear-gradient(180deg, #081a33 0%, #0b2a58 100%);
+  margin-top: 40px;
+}
+
+.dc-portal-sub{
+  color: rgba(255,255,255,.75);
+}
+
+.dc-portal-card{
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  padding: 26px 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.dc-portal-card:hover{
+  transform: translateY(-6px);
+  background: rgba(255,255,255,.10);
+  box-shadow: 0 18px 40px rgba(0,0,0,.25);
+}
+
+.dc-portal-ico{
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 14px auto;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.08);
+}
+
+.dc-portal-ico i{
+  font-size: 34px;
+  color: #ffffff;
+}
+
+.dc-portal-title{
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.dc-portal-hint{
+  color: rgba(255,255,255,.75);
+  font-size: .95rem;
+}
+/* ✅ Info Modals (professional look) */
+.dc-info-modal{
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 22px 70px rgba(0,0,0,.25);
+}
+.dc-info-modal .modal-header{
+  border: 0;
+  background: #0b1b33;
+  color: #fff;
+}
+.dc-info-modal .modal-body{
+  background: #fff;
+}
+/* ===== NAV BRAND FIX (DiabetesCare text disappearing on hover) ===== */
+.dc-navbar .navbar-brand,
+.dc-navbar .navbar-brand span,
+.dc-navbar .navbar-brand i{
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+/* Hover: keep visible + slight highlight */
+.dc-navbar .navbar-brand:hover,
+.dc-navbar .navbar-brand:hover span,
+.dc-navbar .navbar-brand:hover i{
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #7dd3fc !important; /* light blue highlight */
+  text-decoration: none !important;
+}
+/* ===== NAV LINKS HOVER EFFECT ===== */
+.dc-navbar .nav-link{
+  color: rgba(255,255,255,.88) !important;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.dc-navbar .nav-link:hover{
+  color: #7dd3fc !important; /* same highlight */
+  transform: translateY(-1px);
+}
+
+/* Active link (Home, About etc) */
+.dc-navbar .nav-link.active{
+  color: #ffffff !important;
+  font-weight: 600;
+}
+/* ===== REMOVE NAVBAR UNDERLINE ===== */
+.dc-navbar .nav-link,
+.dc-navbar .nav-link:hover,
+.dc-navbar .nav-link:focus{
+  text-decoration: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+.dc-navbar .nav-link.active{
+  border-bottom: none !important;
+}
+/* ===== REMOVE QUICK ACCESS UNDERLINE ===== */
+.dc-portal-card,
+.dc-portal-card:hover,
+.dc-portal-card:focus{
+  text-decoration: none !important;
+}
+/* ===== QUICK ACCESS HOVER EFFECT ===== */
+.dc-portal-card{
+  color: #ffffff;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.dc-portal-card:hover{
+  color: #7dd3fc;   /* same navbar highlight */
+  transform: translateY(-2px);
+}
+/* ===== NAVBAR: NO UNDERLINE + HOVER COLOR ===== */
+.dc-navbar a,
+.dc-navbar a:hover,
+.dc-navbar a:focus{
+  text-decoration: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* normal links white */
+.dc-navbar .nav-link{
+  color: rgba(255,255,255,.92) !important;
+  text-decoration: none !important;
+}
+
+/* hover only color change */
+.dc-navbar .nav-link:hover,
+.dc-navbar .nav-link:focus{
+  color: #7dd3fc !important;
+}
+/* ===== ACTIVE PAGE HIGHLIGHT (BLUE) ===== */
+.dc-navbar .nav-link.active{
+  color: #7dd3fc !important;   /* active blue */
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+/* ================= ABOUT PAGE (CUI STYLE) ================= */
+
+.dc-about-head{
+  position: relative;
+}
+
+.dc-about-side{
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid rgba(0,0,0,.06);
+}
+
+.dc-about-side-title{
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #0b1b33;
+  display: flex;
+  align-items: center;
+}
+
+.dc-about-menu .list-group-item{
+  border: 0;
+  border-radius: 12px !important;
+  margin-bottom: 6px;
+  background: #f5f8ff;
+  color: #0b1b33;
+  font-weight: 600;
+  padding: 12px 12px;
+  text-decoration: none !important;
+}
+
+.dc-about-menu .list-group-item:hover{
+  background: #e9f1ff;
+  color: #0d6efd;
+}
+
+.dc-about-section{
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(0,0,0,.06);
+  margin-bottom: 14px;
+}
+
+.dc-about-sec-title{
+  font-weight: 900;
+  font-size: 16px;
+  color: #0b1b33;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* mini cards inside modules */
+.dc-mini-card{
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #f7faff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.dc-mini-ico{
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #e9f1ff;
+  color: #0d6efd;
+  flex: 0 0 auto;
+  font-size: 18px;
+}
+
+.dc-mini-title{
+  font-weight: 800;
+  margin-bottom: 2px;
+  color: #0b1b33;
+}
+
+.dc-mini-sub{
+  color: #4c5a73;
+  font-size: 14px;
+}
+
+/* facts */
+.dc-facts{
+  display: grid;
+  gap: 10px;
+}
+
+.dc-fact{
+  background: #f7faff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.dc-fact-k{
+  font-size: 12px;
+  color: #5b6b87;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.dc-fact-v{
+  font-size: 14px;
+  font-weight: 800;
+  color: #0b1b33;
+  margin-top: 2px;
+}
+
+/* note box */
+.dc-note-box{
+  border-radius: 14px;
+  padding: 12px;
+  background: #0b1b33;
+  color: #fff;
+}
+
+.dc-note-title{
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.dc-note-text{
+  font-size: 14px;
+  opacity: .9;
+}
+
+/* team */
+.dc-team-card{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #f7faff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.dc-team-avatar{
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #e9f1ff;
+  color: #0d6efd;
+  font-size: 20px;
+}
+
+.dc-team-name{
+  font-weight: 900;
+  color: #0b1b33;
+  line-height: 1.2;
+}
+
+.dc-team-role{
+  font-size: 13px;
+  color: #5b6b87;
+  font-weight: 700;
+}
+
+/* pills */
+.dc-pill{
+  background: #f5f8ff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 999px;
+  padding: 10px 12px;
+  font-weight: 800;
+  color: #0b1b33;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* smooth anchor scroll */
+html{
+  scroll-behavior: smooth;
+}
+/* ================= ABOUT PAGE - CUI STYLE MENU ================= */
+
+.dc-about-cui{
+  padding-top: 6px;
+}
+
+/* left menu box */
+.dc-cui-menu{
+  background: #fff;
+  border-radius: 0; /* CUI style (sharp) */
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+/* menu items */
+.dc-cui-item{
+  display: block;
+  padding: 16px 18px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  color: #0b3a7a;
+  text-decoration: none !important;
+  border-top: 1px solid rgba(0,0,0,.06);
+  background: #fff;
+}
+
+.dc-cui-item:first-child{
+  border-top: 0;
+}
+
+/* active like CUI (top yellow bar feel) */
+.dc-cui-item.active{
+  position: relative;
+  background: #fff;
+}
+.dc-cui-item.active::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 3px;
+  width: 100%;
+  background: #f2b400;
+}
+
+/* hover */
+.dc-cui-item:hover{
+  background: #f6f9ff;
+  color: #0d6efd;
+}
+
+/* right content panels (only one visible) */
+.dc-cui-panel{
+  display: none;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.dc-cui-panel.dc-cui-show{
+  display: block;
+}
+
+.dc-cui-title{
+  font-weight: 900;
+  margin-bottom: 10px;
+  color: #0b1b33;
+}
+
+/* facts */
+.dc-cui-fact{
+  background: #f7faff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 10px;
+  padding: 12px;
+}
+.dc-cui-fk{
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #5b6b87;
+}
+.dc-cui-fv{
+  margin-top: 4px;
+  font-weight: 900;
+  color: #0b1b33;
+}
+
+/* note */
+.dc-cui-note{
+  background: #0b1b33;
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+/* mini module cards */
+.dc-cui-mini{
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #f7faff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 10px;
+  padding: 12px;
+}
+.dc-cui-mini-ico{
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #e9f1ff;
+  color: #0d6efd;
+  font-size: 18px;
+}
+.dc-cui-mini-title{
+  font-weight: 900;
+  color: #0b1b33;
+}
+.dc-cui-mini-sub{
+  color: #4c5a73;
+  font-size: 14px;
+}
+
+/* team */
+.dc-cui-team{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #f7faff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 10px;
+  padding: 12px;
+}
+.dc-cui-team-ico{
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #e9f1ff;
+  color: #0d6efd;
+  font-size: 20px;
+}
+.dc-cui-team-name{
+  font-weight: 900;
+  color: #0b1b33;
+}
+.dc-cui-team-role{
+  font-size: 13px;
+  color: #5b6b87;
+  font-weight: 700;
+}
+/* ===== About Panels (Only one shows) ===== */
+.dc-cui-panel{
+  display: none;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.dc-cui-panel.dc-cui-show{
+  display: block;
+}
+
+.dc-cui-title{
+  font-weight: 900;
+  margin-bottom: 10px;
+  color: #0b1b33;
+}
+
+.dc-cui-fact{
+  background: #f7faff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.dc-cui-fk{
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #5b6b87;
+}
+
+.dc-cui-fv{
+  margin-top: 4px;
+  font-weight: 900;
+  color: #0b1b33;
+}
+
+.dc-cui-note{
+  background: #0b1b33;
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.dc-cui-mini{
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #f7faff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.dc-cui-mini-ico{
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #e9f1ff;
+  color: #0d6efd;
+  font-size: 18px;
+}
+
+.dc-cui-mini-title{
+  font-weight: 900;
+  color: #0b1b33;
+}
+
+.dc-cui-mini-sub{
+  color: #4c5a73;
+  font-size: 14px;
+}
+
+.dc-cui-team{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #f7faff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.dc-cui-team-ico{
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #e9f1ff;
+  color: #0d6efd;
+  font-size: 20px;
+}
+
+.dc-cui-team-name{
+  font-weight: 900;
+  color: #0b1b33;
+}
+
+.dc-cui-team-role{
+  font-size: 13px;
+  color: #5b6b87;
+  font-weight: 700;
+}
+/* ===== ABOUT PAGE SPACE FIX ===== */
+
+/* Intro ko jaisa hai waisa rehne do */
+#intro.dc-about-section{
+  display: block;
+}
+
+/* Baqi sections par extra blank area remove */
+#facts.dc-about-section,
+#modules.dc-about-section,
+#stack.dc-about-section,
+#security.dc-about-section{
+  min-height: auto !important;
+  height: auto !important;
+  padding-top: 24px !important;
+  padding-bottom: 24px !important;
+}
+
+/* Wrapper bhi unnecessary height na le */
+.dc-sky-bg{
+  min-height: auto !important;
+  height: auto !important;
+}
+
+/* Containers ko upar se normal spacing do */
+#facts .container,
+#modules .container,
+#stack .container,
+#security .container{
+  padding-top: 16px !important;
+}
+
+/* Agar row/cards kisi flex alignment ki wajah se neeche ja rahe hon */
+#facts .row,
+#modules .row,
+#stack .row,
+#security .row{
+  align-items: flex-start !important;
+}
